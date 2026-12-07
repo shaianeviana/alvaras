@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "Se usar este software, cite-o pelo DOI. O DOI continua válido mesmo que o site mude de servidor."
+title: "Alvarás em São Paulo — mapa por ano (2000–2026)"
+abstract: >-
+  Plataforma de visualização geoespacial dos alvarás aprovados no município de São Paulo
+  (relatórios anuais de processos aprovados SEHAB/SMUL e do Aprova Digital, 2000–2026).
+  Inclui processamento das planilhas, geolocalização pelo GeoSampa, mapa interativo e
+  exportação em PNG, CSV e GeoJSON.
+type: software
+authors:
+  - family-names: Viana
+    given-names: Shaiane
+    orcid: "https://orcid.org/0000-0003-0835-4674"
+    affiliation: "FAUUSP · LABAUT"
+version: v1.0.0
+date-released: "2026-11-13"
+doi: 10.5281/zenodo.24196309
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24196309
+    description: "DOI do conceito: todas as versões (leva sempre à mais recente)"
+  - type: doi
+    value: 10.5281/zenodo.24196310
+    description: "DOI da versão v1.0.0"
+  - type: url
+    value: "https://zenodo.org/records/24196310"
+    description: "Registro no Zenodo"
+license: CC-BY-4.0
+repository-code: "https://github.com/shaianeviana/alvaras"
+url: "https://alvaras.vercel.app"
+keywords:
+  - alvarás
+  - licenciamento urbano
+  - São Paulo
+  - habitação de interesse social
+  - GeoSampa
+  - mapa interativo

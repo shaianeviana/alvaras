@@ -5,6 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Alvarás em São Paulo</title>
   <meta name="description" content="Mapa dos alvarás aprovados no município de São Paulo de 2000 a 2026 (processos aprovados SEHAB/SMUL e Aprova Digital), por ano e tipo, com exportação em PNG.">
+  <!-- identificação acadêmica: o DOI é o identificador permanente (vale mesmo se o site mudar de servidor) -->
+  <link rel="cite-as" href="https://doi.org/10.5281/zenodo.24196310">
+  <meta name="citation_title" content="shaianeviana/alvaras: Alvaras – First public release">
+  <meta name="citation_author" content="Viana, Shaiane">
+  <meta name="citation_author_orcid" content="0000-0003-0835-4674">
+  <meta name="citation_publication_date" content="2026/11/13">
+  <meta name="citation_publisher" content="Zenodo">
+  <meta name="citation_doi" content="10.5281/zenodo.24196310">
+  <meta name="DC.identifier" content="doi:10.5281/zenodo.24196310">
+  <meta name="DC.rights" content="CC BY 4.0">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "Alvarás em São Paulo — mapa por ano (2000–2026)",
+    "alternateName": "shaianeviana/alvaras: Alvaras – First public release",
+    "description": "Plataforma de visualização geoespacial dos alvarás aprovados no município de São Paulo (processos aprovados SEHAB/SMUL e Aprova Digital), com exportação em PNG, CSV e GeoJSON.",
+    "identifier": "https://doi.org/10.5281/zenodo.24196310",
+    "sameAs": ["https://doi.org/10.5281/zenodo.24196309", "https://zenodo.org/records/24196310"],
+    "version": "v1.0.0",
+    "datePublished": "2026-11-13",
+    "author": { "@type": "Person", "name": "Shaiane Viana", "identifier": "https://orcid.org/0000-0003-0835-4674", "affiliation": "FAUUSP · LABAUT" },
+    "publisher": { "@type": "Organization", "name": "Zenodo" },
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "codeRepository": "https://github.com/shaianeviana/alvaras",
+    "url": "https://alvaras.vercel.app",
+    "inLanguage": "pt-BR"
+  }
+  </script>
   <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -142,6 +171,7 @@
       FAUUSP · LABAUT
       <div class="citar-linha">
         <button type="button" class="link" id="btnCitar" aria-haspopup="dialog">Como citar</button>
+        <a href="sobre.html" class="link">Sobre</a>
         <a href="https://doi.org/10.5281/zenodo.24196310" target="_blank" rel="noopener" class="doi">DOI 10.5281/zenodo.24196310</a>
       </div>
     </footer>
@@ -161,10 +191,11 @@
   <h2 id="citarTitulo">Como citar</h2>
   <p class="citar-meta" id="citarMeta"></p>
   <div id="citarLista"></div>
-  <p class="hint">Data de acesso = hoje. Para citar todas as versões, use o DOI do conceito <a href="https://doi.org/10.5281/zenodo.24196309" target="_blank" rel="noopener">10.5281/zenodo.24196309</a>.</p>
+  <p class="hint">Data de acesso = hoje. Cite pelo DOI, não pelo endereço do site: o DOI continua válido mesmo se o site mudar de servidor. Para citar todas as versões, use o DOI do conceito <a href="https://doi.org/10.5281/zenodo.24196309" target="_blank" rel="noopener">10.5281/zenodo.24196309</a>. Mais detalhes na página <a href="sobre.html">Sobre e como citar</a>.</p>
 </dialog>
 
 <script src="assets/vendor/leaflet/leaflet.js"></script>
+<script src="assets/citar.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

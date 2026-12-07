@@ -1,5 +1,11 @@
 # Alvarás em São Paulo — mapa por ano (2000–2026)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24196310.svg)](https://doi.org/10.5281/zenodo.24196310)
+
+**Site:** https://alvaras.vercel.app · **Sobre e como citar:** https://alvaras.vercel.app/sobre.html ·
+**Autora:** Shaiane Viana ([ORCID 0000-0003-0835-4674](https://orcid.org/0000-0003-0835-4674)), FAUUSP · LABAUT ·
+**Licença:** CC BY 4.0. Cite pelo DOI, não pelo endereço do site: o DOI continua válido se o site mudar de servidor.
+
 Site estático que mostra os **alvarás aprovados no município de São Paulo** de 2000 a 2026, por ano e por tipo,
 e exporta cada mapa em **PNG** (A4 300 dpi ou 16:9), com título, legenda, escala, norte e fonte.
 
@@ -202,6 +208,20 @@ https://doi.org/10.5281/zenodo.24196310
   url       = {https://doi.org/10.5281/zenodo.24196310}
 }
 ```
+
+### Publicar uma versão nova (novo DOI)
+
+O DOI é gerado pelo Zenodo a cada **release** do GitHub (integração GitHub → Zenodo).
+
+1. No GitHub: **Releases → Draft a new release**, crie uma tag nova (ex.: `v1.1.0`) e publique.
+2. O Zenodo arquiva a release e cria um DOI novo para a versão. O DOI de todas as versões
+   (10.5281/zenodo.24196309) passa a apontar para ela.
+3. O Zenodo usa o título, a descrição, a autoria e a licença do arquivo `.zenodo.json`. Por isso a próxima versão
+   já sai com o título “Alvarás em São Paulo — mapa por ano (2000–2026)”.
+4. Atualize os dados da versão (DOI, versão, data e título) em `assets/citar.js`, nas meta tags de `index.html` e
+   `sobre.html` e em `CITATION.cff`.
+
+O GitHub também lê o `CITATION.cff` e mostra o botão **Cite this repository** na página do repositório.
 
 ## Créditos e licenças
 

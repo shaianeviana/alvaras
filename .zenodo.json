@@ -1,0 +1,22 @@
+{
+  "title": "Alvarás em São Paulo — mapa por ano (2000–2026)",
+  "description": "<p>Plataforma de visualização geoespacial dos alvarás aprovados no município de São Paulo, a partir dos relatórios anuais de processos aprovados da SEHAB/SMUL e do Aprova Digital (2000–2026).</p><p>Inclui o processamento das planilhas, a geolocalização dos registros pelo GeoSampa (lote fiscal, quadra fiscal ou endereço), a classificação por tipo de alvará, condição HIS/HMP e categoria de uso, o mapa interativo e a exportação em PNG, CSV e GeoJSON.</p><p>Site: https://alvaras.vercel.app</p>",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Viana, Shaiane",
+      "orcid": "0000-0003-0835-4674",
+      "affiliation": "FAUUSP · LABAUT"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "language": "por",
+  "keywords": [
+    "alvarás",
+    "licenciamento urbano",
+    "São Paulo",
+    "habitação de interesse social",
+    "GeoSampa",
+    "mapa interativo"
+  ]
+}
