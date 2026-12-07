@@ -188,7 +188,21 @@ DOI: 10.5281/zenodo.24196310. Disponível em: https://doi.org/10.5281/zenodo.241
 Viana, S. (2026). *shaianeviana/alvaras: Alvaras – First public release* (Version v1.0.0) [Computer software]. Zenodo.
 https://doi.org/10.5281/zenodo.24196310
 
-\
+**BibTeX**
+
+```bibtex
+@software{viana_2026_24196310,
+  author    = {Viana, Shaiane},
+  title     = {shaianeviana/alvaras: Alvaras -- First public release},
+  year      = {2026},
+  month     = nov,
+  publisher = {Zenodo},
+  version   = {v1.0.0},
+  doi       = {10.5281/zenodo.24196310},
+  url       = {https://doi.org/10.5281/zenodo.24196310}
+}
+```
+
 ## Créditos e licenças
 
 - Criado por **Shaiane Viana** — FAUUSP · LABAUT.
