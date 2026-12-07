@@ -1099,6 +1099,73 @@
     download(new Blob([JSON.stringify(fc)], { type: 'application/geo+json' }), `alvaras_${S.ano}_${S.distrito ? slug(S.distrito) : 'municipio-sp'}.geojson`);
   }
 
+  /* ============================================================ como citar */
+  // Dados do registro no Zenodo (https://zenodo.org/records/24196310), copiados como estão lá.
+  const CITE = {
+    autorAbnt: 'VIANA, Shaiane', autorApa: 'Viana, S.', autorCompleto: 'Viana, Shaiane', autorIeee: 'S. Viana',
+    titulo: 'shaianeviana/alvaras: Alvaras – First public release',
+    versao: 'v1.0.0', ano: 2026, publicado: { d: 13, m: 11 }, editora: 'Zenodo',
+    doi: '10.5281/zenodo.24196310', orcid: '0000-0003-0835-4674', licenca: 'CC BY 4.0',
+  };
+  function setupCitar() {
+    const dlg = $('dlgCitar');
+    if (!dlg) return;
+    const url = `https://doi.org/${CITE.doi}`;
+    const MES_PT = ['jan.', 'fev.', 'mar.', 'abr.', 'maio', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'];
+    const MES_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const MES_EN3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const t = esc(CITE.titulo);
+    // cada estilo: nome, HTML (com negrito/itálico da norma) e texto puro para copiar
+    const estilos = () => {
+      const h = new Date(), d = h.getDate(), m = h.getMonth(), y = h.getFullYear();
+      const lista = [
+        ['ABNT (NBR 6023:2018)',
+          `${CITE.autorAbnt}. <b>${t}</b>. Versão ${CITE.versao}. [<i>S. l.</i>]: ${CITE.editora}, ${CITE.ano}. DOI: ${CITE.doi}. Disponível em: ${url}. Acesso em: ${d} ${MES_PT[m]} ${y}.`],
+        ['APA (7ª edição)',
+          `${CITE.autorApa} (${CITE.ano}). <i>${t}</i> (Version ${CITE.versao}) [Computer software]. ${CITE.editora}. ${url}`],
+        ['Chicago (autor-data)',
+          `${CITE.autorCompleto}. ${CITE.ano}. “${t}.” Version ${CITE.versao}. ${CITE.editora}. ${url}.`],
+        ['Harvard',
+          `${CITE.autorApa.replace(/\.$/, '')} (${CITE.ano}) <i>${t}</i> (Version ${CITE.versao}) [Software]. ${CITE.editora}. Available at: ${url} (Accessed: ${d} ${MES_EN[m]} ${y}).`],
+        ['Vancouver',
+          `Viana S. ${t} [Internet]. Version ${CITE.versao}. ${CITE.editora}; ${CITE.ano} [cited ${y} ${MES_EN3[m]} ${d}]. Available from: ${url}`],
+        ['IEEE',
+          `${CITE.autorIeee}, “${t},” version ${CITE.versao}, ${CITE.editora}, ${MES_EN3[CITE.publicado.m - 1]}. ${CITE.publicado.d}, ${CITE.ano}. doi: ${CITE.doi}.`],
+        ['BibTeX', null,
+          `@software{viana_${CITE.ano}_${CITE.doi.split('.').pop()},\n  author    = {${CITE.autorCompleto}},\n  title     = {${CITE.titulo.replace('–', '--')}},\n  year      = {${CITE.ano}},\n  month     = nov,\n  publisher = {${CITE.editora}},\n  version   = {${CITE.versao}},\n  doi       = {${CITE.doi}},\n  url       = {${url}}\n}`],
+      ];
+      return lista.map(([nome, html, raw]) => ({ nome, html, texto: raw ?? html.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&') }));
+    };
+    const copiar = async (texto, btn) => {
+      try { await navigator.clipboard.writeText(texto); }
+      catch (e) { // sem permissão de área de transferência: seleciona para Ctrl+C
+        const ta = document.createElement('textarea'); ta.value = texto; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (e2) { /* nada */ } ta.remove();
+      }
+      const old = btn.textContent; btn.textContent = 'Copiado'; setTimeout(() => (btn.textContent = old), 1500);
+    };
+    const montar = () => {
+      $('citarMeta').innerHTML = `${esc(CITE.autorCompleto.split(', ').reverse().join(' '))} · <a href="https://orcid.org/${CITE.orcid}" target="_blank" rel="noopener">ORCID ${CITE.orcid}</a><br>`
+        + `Versão ${CITE.versao} · ${CITE.publicado.d}/${CITE.publicado.m}/${CITE.ano} · ${CITE.editora} · licença ${CITE.licenca}`;
+      const el = $('citarLista'); el.innerHTML = '';
+      for (const s of estilos()) {
+        const box = document.createElement('section'); box.className = 'cit';
+        const head = document.createElement('div'); head.className = 'cit-h';
+        const nome = document.createElement('h3'); nome.textContent = s.nome;
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost'; b.textContent = 'Copiar';
+        b.onclick = () => copiar(s.texto, b);
+        head.append(nome, b);
+        const corpo = document.createElement(s.html ? 'p' : 'pre');
+        if (s.html) corpo.innerHTML = s.html; else corpo.textContent = s.texto;
+        box.append(head, corpo);
+        el.appendChild(box);
+      }
+    };
+    $('btnCitar').onclick = () => { montar(); dlg.showModal(); };
+    $('citarFechar').onclick = () => dlg.close();
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); }); // clique fora fecha
+  }
+
   /* ============================================================ início */
   async function init() {
     const [manifest, distritos, municipio] = await Promise.all([
@@ -1108,7 +1175,7 @@
     window.mapaAlvaras = { map, S, renderPNG }; // para depuração no console
     for (const f of distritos.features) S.distritoIndex[f.properties.nome] = f;
 
-    buildYears(); buildLegend(); buildEtapas(); buildCats(); buildDistritos();
+    buildYears(); buildLegend(); buildEtapas(); buildCats(); buildDistritos(); setupCitar();
     setBasemap(S.basemap);
     // se o mapa nasce com tamanho 0 (aba oculta, painel recolhido), enquadra quando ganhar tamanho
     let fitted = false;

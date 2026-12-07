@@ -174,6 +174,21 @@ Aprova Digital) estão incompletos.
 **Atenção:** cada símbolo é um **alvará**, não um empreendimento. O mesmo prédio pode ter alvará de aprovação,
 depois de execução, apostilamentos e reconsiderações — use os filtros de etapa e ato para não contar duas vezes.
 
+## Como citar
+
+Registro no Zenodo: https://zenodo.org/records/24196310 · DOI [10.5281/zenodo.24196310](https://doi.org/10.5281/zenodo.24196310)
+(versão v1.0.0; para citar todas as versões, DOI 10.5281/zenodo.24196309). No site, o botão **Como citar**, abaixo do
+nome da autora, mostra a referência em ABNT, APA, Chicago, Harvard, Vancouver, IEEE e BibTeX, com botão de copiar.
+
+**ABNT (NBR 6023:2018)**
+VIANA, Shaiane. **shaianeviana/alvaras: Alvaras – First public release**. Versão v1.0.0. [*S. l.*]: Zenodo, 2026.
+DOI: 10.5281/zenodo.24196310. Disponível em: https://doi.org/10.5281/zenodo.24196310. Acesso em: dia mês ano.
+
+**APA (7ª ed.)**
+Viana, S. (2026). *shaianeviana/alvaras: Alvaras – First public release* (Version v1.0.0) [Computer software]. Zenodo.
+https://doi.org/10.5281/zenodo.24196310
+
+\
 ## Créditos e licenças
 
 - Criado por **Shaiane Viana** — FAUUSP · LABAUT.
